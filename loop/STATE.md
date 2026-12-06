@@ -34,3 +34,5 @@ Revise the rubric writer's overlap test using the concrete code-review and SQL f
 
 - VISION.md added from the owner's words: a one-stop place for tested workflows across the web. AGENTS.md and README point to it. Four open questions there need the owner.
 - Work on this branch that main did not have: Claude-written v0.4.2 explainer outputs graded by the head on Opus (runs/v0.4.2/head-grading.md: not promoted, 76/16/2 vs 76/13/5), a v0.4.3 prompt with the head's five edits (runs/v0.4.3/prompt.md), and 18 v0.4.3 outputs plus three extra v0.4.0 samples (runs/v0.4.0/1b, 4b, 5b), not yet graded. built/explain.commuter.it.md is now the 0.4.3 draft; the promoted version is still 0.4.0 (runs/v0.4.0/prompt.md).
+
+- BLUEPRINT.md added (2026-12-06): workflow cards, trust levels (Spotted, Checked, Tested), pipeline, app pages, architecture, roadmap. Next: the three tasks in its section 14, starting with the card template and three hand-made cards.

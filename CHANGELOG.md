@@ -66,3 +66,4 @@
 
 ## 2026-12-06
 - VISION.md: Dadhichi's direction, a one-stop place for tested workflows across the web (GrokBot, Claude Code, Cursor, learning, design, model evaluation, model comparison, and more). AGENTS.md and README link to it. Cloud branch merged with main; main's versions kept where both changed.
+- BLUEPRINT.md: working model for the app and pipeline. Workflow cards in the repo, three trust levels, intake -> safety -> dedupe -> check -> test -> recheck pipeline, catalogue site, reading levels, content policy, 8-phase roadmap starting with coding and agents.

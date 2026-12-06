@@ -4,6 +4,8 @@ Dadhichi is becoming a one-stop place for workflows across the web: the prompts,
 
 Written 2026-12-06 from the owner's own words. Read this before planning or building anything, so every session works toward the same product.
 
+The working model for the app and its pipeline is in the [blueprint](BLUEPRINT.md).
+
 ## What it covers
 
 The owner's list so far, grouped by the tool or the kind of work:
