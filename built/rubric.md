@@ -2,7 +2,7 @@
 id: built.rubric
 kind: built
 version: 0.2.0
-status: draft            # 0.2.0 applies the head's five gate-review edits; not yet tested. Deliberately omits <write> and <domain>, like the tested Grader
+status: draft            # not yet tested
 job: Turn a prompt's job into a short set of yes/no checks that a person or a grader model can apply the same way every time
 coordinates: build / prompt-engineer / any
 inputs:
@@ -16,7 +16,7 @@ tests: tests/pattern.rubric/
 
 # Rubric writer
 
-How to use: fill JOB, and as many of the optional blocks as you have, then paste the block into a capable model. Keep the tags of empty blocks. It returns a rubric table ready for `tests/<id>/rubric.md` and for the Grader (`built/grade.md`). Real failures, if you have them, make the rubric much sharper; paste them into FAILURES.
+Fill JOB and any optional inputs you have. Keep the tags around empty inputs, then paste the prompt into the model. It returns a rubric table ready for `tests/<id>/rubric.md` and for the Grader (`built/grade.md`). Real failures, if you have them, make the rubric much sharper; paste them into FAILURES.
 
 ```markdown
 <job>

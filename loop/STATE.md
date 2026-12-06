@@ -1,35 +1,36 @@
 # Loop state
 
-2026-11-18, cloud session (GitHub push works again).
+Latest evaluation round: 2026-11-18 23:10 IST, commit `aeb244e`, following Claude’s cloud work through `cab1c11`. The project overview and root agent instructions are now in place.
 
-Item: Explain, backlog Stage 1 items 2 and 3 (test run, grading, promotion).
+## Explainer
 
-Finished:
-- v0.2.2 gate review (head on Opus): REVISE, 5 edits -> v0.3.0.
-- v0.3.0 test run (inputs 1x3, 2, 3, 4, 5, 7, 9) graded: PROMOTE over v0.2.1, still draft.
-- domains/finance.md 0.1.0 draft; input 8 run on v0.3.0 (runs/v0.3.0-finance), not yet graded.
-- v0.3.1 = the head's five v0.3.0 grading edits, applied verbatim. Gate review skipped because every change is the head's own wording; the grading of the v0.3.1 run doubles as its review.
-- v0.3.1 test run started: inputs 1, 2, 3, 4, 5, 7, 8 (finance), 9 twice.
+v0.4.0 is the promoted draft. Claude graded v0.4.1 and froze v0.4.2. Codex completed two fresh samples on each of nine inputs for both v0.4.0 and v0.4.2 using gpt-6.2-sol, then graded all 36 using gpt-6.2-astra with the tested Grader prompt. Both arms used the design document for input 6 as specified in Claude’s latest test set.
 
-- v0.3.1 graded: NOT PROMOTED (tie with 0.3.0). Released version stays 0.3.0.
-- v0.4.0 = v0.3.1 + the head's five v0.3.1 edits; finance domain 0.1.1. Test run started at n=2 on inputs 2, 3, 7, 8, 9 and n=1 on 1, 4, 5 (13 outputs, runs/v0.4.0 and runs/v0.4.0-finance).
+On the matched GPT run, v0.4.2 scored 73/22/12 against 75/14/18 (Pass/Borderline/Fail). Keep v0.4.0. The two Pass-to-Fail changes concern vocabulary and ordering in the cloud and library examples. [Scores and evidence](../tests/pattern.explain/runs/v0.4.2-gpt-6.2-sol/comparison.md)
 
-Also done: built/grade.md 0.2.0 (grader, meta pack) after a head gate review; tests/pattern.grade/ with 8 inputs, a planted-fault input and a 9-check rubric. Backlog extended with stages 3a, 5 and 6 from MASTER_PLAN.
+The earlier cloud reviewer requested exact v0.4.1 Markdown word counts. Raft input 3 had 3,054 words, Docker 7b had 1,647, and Alexa 9b had 1,939. The human phone-read on inputs 1 and 2 is still outstanding.
 
-Since then:
-- Explainer v0.4.0 PROMOTED (released). v0.4.1 = the head's five v0.4.0 edits; 13 outputs written (input 6 now uses the design doc as long source). Head grading of v0.4.1 in progress -> runs/v0.4.1/head-grading.md.
-- Grader v0.2.0 graded: NOT USABLE (89% agreement, 9/10 recall, lenient on padding). Grader v0.3.0 written; test set gained conventions.md, relabels and saved filled prompts. v0.3.0 run (8 inputs, Sonnet) in progress -> tests/pattern.grade/runs/v0.3.0/.
+## Meta tools
 
-Since then:
-- Grader 0.3.0 is TESTED (94.5% agreement, 10/10 recall, on claude-sonnet-5-5).
-- Explainer: 0.4.1 not promoted; 0.4.2 not promoted (tie on Passes; 1b over 600 words); 0.4.3 = the head's v0.4.2 edits. Released explainer is still 0.4.0.
-- Rubric writer 0.2.0 written after a gate review; its test run has not started.
+The Grader is tested at v0.3.0 on Claude Sonnet. The rubric writer is a v0.2.0 draft with the five cloud gate edits applied and its test set updated. Ten GPT outputs have independent grades. Overlapping checks failed on eight samples. [Rubric writer evaluation](../tests/pattern.rubric/runs/v0.2.0-gpt-6.2-sol/evaluation.md)
 
-Exact next steps:
-1. When the 18 v0.4.3 outputs (runs/v0.4.3, runs/v0.4.3-finance) and the 3 extra v0.4.0 samples (runs/v0.4.0/1b, 4b, 5b) exist: head grades v0.4.3 against v0.4.0 at matched n=2 -> runs/v0.4.3/head-grading.md. Promote / tested decision.
-2. Rubric writer 0.2.0 test run: 11 outputs (inputs 1, 1b, 2-8, input 7 twice), then head grading.
-3. BACKLOG Stage 3a: test input writer, cold reader.
+## Repository onboarding
 
-Decisions for the owner:
-- The head ran on Opus (claude-opus-5-5) because Fable 5.2 was out of credits. Builder and test writers are also Opus; grader tests run on Sonnet. Regrade with Fable when credits return.
-- The human phone check on explain inputs 1 and 2 (design section 7) has not been done; it needs a person.
+2026-11-20. The [timestamped Grokbot conversation analysis](../sources/grokbot-lauren-poteto.md) informed the [v0.2.1 draft](../built/onboard.repository.md). A [fresh fixture 7 smoke run](../tests/pattern.onboard/runs/v0.2.1-resume-smoke/README.md) recovered the revised caller and respected the word budget. It counted four supplied paths where there were five. Next, gate-review the census error and test a path-by-path reconciliation on fixture 7, then run the [seven fixtures](../tests/pattern.onboard/inputs.md) and a held-out checkout before considering promotion.
+
+## Upskill quiz
+
+2026-11-24. New pattern: [Upskill Quiz](../built/quiz.upskill.md) and the `/upskill-quiz` skill in `.claude/skills/upskill-quiz/`. v0.2.0 was gate-reviewed and tested on two separate model arms:
+- **Claude Opus 5.5 (graded on Opus):** inputs 1, 3, 4 and 5 (220/220 answers confirmed; design faults in copying, near-duplicates, distractors, and stem wording). [Opus scores](../tests/pattern.quiz/runs/v0.2.0/scores.md)
+- **Gemini 4 Neon (independently graded by Codex `gpt-6.2-astra`):** inputs 1, 3, 4, 5, 7 (source-bound `loop/LOOP.md`) and 9 (interactive mode with saved learner reply + early-stop scorecard) — 57 Pass, 7 Borderline, 26 Fail across 90 applicable checks (254/260 graded answers verified; interactive diagnosis passed 3/3; caught PG16 Q54 `ON CONFLICT DO NOTHING` in `REPEATABLE READ`, opening-line/stem leakage on inputs 4/5/7, and source overclaiming on input 7). [Neon/GPT scores](../tests/pattern.quiz/runs/v0.2.0-gemini-4-neon/scores.md)
+
+v0.3.0 applies fixes from both runs (copying, distinct shapes, stem wording, derived distractors, no opening/stem leakage, and strict source entailment) and is frozen in `tests/pattern.quiz/runs/v0.3.0/prompt.md`, awaiting gate review and test runs. Next: gate-review v0.3.0, rerun matched inputs (1, 3, 4, 5, 7, 9) plus untested inputs 2, 6, 8, and compare against v0.2.0 within each model family.
+
+## Next round
+
+Revise the rubric writer's overlap test using the concrete code-review and SQL failures. For the explainer, try moving unfamiliar labels out of an example's opening, test inputs 5 and 6 against the saved regressions, then run the full set if the targeted change holds. Keep the GPT and Claude comparisons separate. The local Claude CLI was signed out during this round.
+
+## Cloud branch claude/mac-sleep-cloud-sessions-w96vq4 (merged with main 2026-12-06)
+
+- VISION.md added from the owner's words: a one-stop place for tested workflows across the web. AGENTS.md and README point to it. Four open questions there need the owner.
+- Work on this branch that main did not have: Claude-written v0.4.2 explainer outputs graded by the head on Opus (runs/v0.4.2/head-grading.md: not promoted, 76/16/2 vs 76/13/5), a v0.4.3 prompt with the head's five edits (runs/v0.4.3/prompt.md), and 18 v0.4.3 outputs plus three extra v0.4.0 samples (runs/v0.4.0/1b, 4b, 5b), not yet graded. built/explain.commuter.it.md is now the 0.4.3 draft; the promoted version is still 0.4.0 (runs/v0.4.0/prompt.md).
